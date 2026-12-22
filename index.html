@@ -7,7 +7,7 @@
 <meta name="description" content="Living is a verb. Let’s design it a bit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,300&family=Fira+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#FBFAF8; --ink:#1C1C1A; --muted:#6b6a66; --line:#d9d7d1;
@@ -257,11 +257,72 @@ a.btn.fill:hover{background:transparent;color:var(--ink)}
 
 /* page 3: contents scaled up to fill the page */
 
+/* workshop page, styled like the printed invite */
+#workshop.view{background:linear-gradient(var(--paper) 0%,var(--pink) 100%);min-height:calc(100svh - var(--hh,4.2rem) - var(--fh,4.6rem))}
+.ws{max-width:62rem;margin:0 auto;font-weight:300}
+.d{display:none}@media (min-width:721px){.d{display:inline}}
+.ws-k{text-align:center;max-width:none;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:400;margin-bottom:1rem}
+.ws h2{font-size:clamp(2rem,5.4vw,4.4rem);max-width:none;letter-spacing:-.035em;text-align:center;text-wrap:balance}
+.ws-lead{font-size:clamp(1.05rem,1.45vw,1.25rem);max-width:64rem;margin:0 auto 2.25rem;line-height:1.45;text-align:justify;text-wrap:balance}
+@media (min-width:721px){.ws-lead{text-align-last:justify}}
+.ws-cards{margin-bottom:clamp(2.5rem,6vw,5rem);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.ws-cards div{background:rgba(255,255,255,.55);border:1px solid var(--ink);border-radius:.8rem;padding:1.1rem 1.25rem;font-size:1.1rem;line-height:1.4;font-weight:400}
+.ws-cards span{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.45rem;font-weight:500}
+.ws-cta{margin:1.5rem 0 .75rem}
+.ws-cta .btn{display:inline-block;text-decoration:none;padding:.8rem 1.4rem;margin:0}
+.ws-note{color:var(--muted);margin-bottom:3rem}
+.ws-cols{margin-top:2.5rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,4vw,3rem);margin-bottom:clamp(2.5rem,6vw,5rem)}
+.ws-cols h3{font-size:1.05rem;font-weight:700;margin-bottom:.6rem}
+.ws-cols p{line-height:1.55}
+.ws-big{font-size:clamp(1.7rem,5vw,3.8rem);font-weight:100;letter-spacing:-.03em;line-height:1.08;max-width:18em}
+.ws-sub{font-size:clamp(1.3rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em;margin-top:.5rem}
+.ws-sig{margin-top:2rem;font-weight:400}
+@media (max-width:720px){.ws-cards,.ws-cols{grid-template-columns:1fr}}
+
 footer{border-top:1px solid var(--line);padding:1.5rem clamp(1.25rem,4vw,3rem);font-size:.9rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
 
 @media (prefers-reduced-motion:reduce){
   .js .ch{transform:none;transition:none}
   .js .tag{opacity:1;transition:none}
+}
+
+/* phone */
+@media (max-width:720px){
+  html,body{overscroll-behavior:none}
+  header{flex-direction:column;align-items:flex-start;gap:.35rem;padding:.7rem 1.25rem .6rem}
+  .brand{font-size:1rem;white-space:nowrap;line-height:1.2}
+  nav{width:100%;justify-content:space-between;gap:.5rem}
+  nav a{font-size:.88rem;padding:.2rem 0}
+  nav a.cta,nav a.cta:hover,nav a.cta[aria-current="page"]{padding:.3rem .75rem}
+  body{font-size:1rem}
+  #home .sc,#design-your-day .sc{padding-left:1.25rem;padding-right:2.4rem;touch-action:none}
+  #design-your-day textarea{touch-action:auto}
+  .sc{overflow:hidden!important}
+  .dots{right:.55rem;gap:.55rem}
+  .dots button{width:.5rem;height:.5rem}
+  .hint{bottom:1rem}
+  .hp{right:2.4rem}
+  .w .stmt{text-align:left;font-size:clamp(1.55rem,7vw,2rem)}
+  .sub{font-size:1.15rem;margin-top:1.1rem}
+  .sc.mid{padding-inline:1.25rem 2.4rem}
+  .sc.mid .hero.dydt{font-size:clamp(2rem,11vw,3rem)}
+  .sc.three{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);padding:0!important}
+  .cp{padding:1rem 1.25rem;align-items:center}
+  .cp h3{font-size:2.4rem}
+  .two{gap:.75rem}
+  .sc h2.big{font-size:clamp(2.4rem,14vw,3.4rem);margin-bottom:.8rem}
+  .two h3,.sc.aut h3{font-size:1.25rem;padding-top:.5rem;margin-bottom:.4rem}
+  .qa label{font-size:1rem}
+  .qa textarea{min-height:3.2rem;font-size:1.1rem;padding:.3rem 0}
+  .icons{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;max-width:none;margin-top:1rem}
+  .quote{font-size:.95rem;margin-top:1rem}
+  .sc.arch .say.big,.say.big{font-size:1.5rem}
+  .stmt.line{font-size:clamp(1.1rem,6.4vw,2rem)}
+  .about{display:block}
+  .about .portrait{width:100%;height:auto;max-height:none}
+  .about>div{padding:1.5rem 0}
+  .post{grid-template-columns:1fr}
+  .view{padding:2rem 1.25rem}
 }
 </style>
 </head>
@@ -313,22 +374,6 @@ footer{border-top:1px solid var(--line);padding:1.5rem clamp(1.25rem,4vw,3rem);f
   <section id="writing" class="view">
     <div class="wrap">
       <h2>Writing</h2>
-      <div class="split">
-        <div class="panel">
-          <div>
-            <h3>Substack</h3>
-            <p class="soft">Read the latest on Substack.</p>
-          </div>
-          <a class="btn" href="https://substack.com/@shrestacks" target="_blank" rel="noopener">Read on Substack</a>
-        </div>
-        <div class="panel">
-          <div>
-            <span class="tagpill">Upcoming book</span>
-            <h3>It’s All Just Patterns</h3>
-          </div>
-          <span class="btn" aria-disabled="true">Coming soon</span>
-        </div>
-      </div>
       <a class="post" href="https://shrestacks.substack.com/p/intuition-in-the-age-of-ai" target="_blank" rel="noopener">
         <div class="thumb">
           <img src="https://substackcdn.com/image/fetch/$s_!xdaY!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2ab27dd5-187f-4741-adcc-d5622982803b_2652x1894.png" alt="" loading="lazy" onerror="this.remove()">
@@ -367,10 +412,26 @@ footer{border-top:1px solid var(--line);padding:1.5rem clamp(1.25rem,4vw,3rem);f
   </section>
 
   <section id="workshop" class="view">
-    <div class="wrap">
-      <h2>Workshop</h2>
-      <p class="lead soft">Coming soon.</p>
-    </div>
+    <article class="ws">
+      <p class="ws-k">Workshop · Dubai</p>
+      <h2>Look at your challenge through<br class="d"> an architect’s lens.</h2>
+      <p class="ws-lead">An in-person workshop where you choose one challenge and explore it through an architectural critical thinking and design lens. No design background needed, just something you’re ready to see in your own new perspective.</p>
+            <div class="ws-cols">
+        <section><h3>Who it’s for</h3><p>You live in Dubai, you’re somewhere in your late 20s or early 30s, and on paper things are fine, but you feel a bit lost or stuck. Maybe it’s a job that isn’t right, a situation that won’t budge, or not knowing what’s next. I was exactly in that position some years ago, and I wish I had new tools to think through.</p></section>
+        <section><h3>Why this space</h3><p>Advice, books, and online support often fade because they do not provide accountability, and it can feel lonely. Here, everyone in the room is in it with you, and I’ll follow up with a group check-in or short one-to-ones in the weeks after the workshop to track the change.</p></section>
+        <section><h3>You walk away with</h3><p>A tangible blueprint you build in the workshop and take home, with new design and critical thinking tools. Along the way, you’ll hear other perspectives. You’ll leave with a creative process you can apply to this challenge or any other, shaped collectively by the group.</p></section>
+      </div>
+      <div class="ws-cards">
+        <div><span>When</span>Sunday, Dec 27<br>9:30am · 90 minutes</div>
+        <div><span>Where</span>Ca Phin Vietnamese Cafe<br>Cluster F, JLT</div>
+        <div><span>Intro offer</span>75 AED<br>Limited to 5 spots</div>
+      </div>
+
+      <p class="ws-big">Your constraints aren’t in the way. They’re the site.</p>
+      <p class="ws-sub">Be the architect of your life.</p>
+      <p class="ws-cta"><a class="btn fill" href="https://api.whatsapp.com/send?phone=971508580292" target="_blank" rel="noopener">RSVP</a></p>
+      
+    </article>
   </section>
 
   <section id="design-your-day" class="view">
