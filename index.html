@@ -283,6 +283,19 @@ a.btn.fill:hover{background:transparent;color:var(--ink)}
 .ws-ev dt{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;margin-bottom:.25rem}
 .ws-ev dd{margin:0;font-weight:400;line-height:1.4}
 .ws-ev .btn{align-self:center}
+.ws-ev.past{border-color:var(--line);color:var(--muted);background:rgba(128,128,128,.12)}
+.ws-over{font-size:.95rem;font-weight:500}
+.ws-pop{margin:auto;width:min(36rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 2rem);overflow-x:hidden;overflow-y:auto;overflow-wrap:anywhere;padding:clamp(1.25rem,4vw,2rem);border:1px solid var(--ink);border-radius:1rem;background:var(--paper);color:var(--ink)}
+.ws-pop::backdrop{background:rgba(0,0,0,.55)}
+.ws-pop h3{font-size:1.8rem;margin:0 2.5rem 1rem 0}
+.ws-pop p{margin-bottom:.8rem}
+.ws-pop dl{border-top:1px solid var(--line);margin:1.25rem 0}
+.ws-pop dl div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.75rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.ws-pop dt{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;padding-top:.2rem}
+.ws-pop dd{margin:0;font-weight:400}
+.ws-x{float:right;width:2.25rem;height:2.25rem;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;font-size:1.3rem;line-height:1;cursor:pointer}
+.ws-form{background:#FBFAF8;border-radius:.8rem;padding:.75rem 1rem}
+.ws-form iframe{display:block;width:100%;height:28rem;border:0;color-scheme:light}
 @media (max-width:720px){.ws-cols{grid-template-columns:1fr}.ws-ev{flex-direction:column;align-items:flex-start}.ws-ev .btn{align-self:flex-start}}
 
 footer{border-top:1px solid var(--line);padding:1.5rem clamp(1.25rem,4vw,3rem);font-size:.9rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
@@ -329,6 +342,34 @@ footer{border-top:1px solid var(--line);padding:1.5rem clamp(1.25rem,4vw,3rem);f
   .about>div{padding:1.5rem 0}
   .post{grid-template-columns:1fr}
   .view{padding:2rem 1.25rem}
+}
+
+/* phone polish: nothing here applies above 720px */
+@media (max-width:720px){
+  /* easier to tap */
+  header{gap:.1rem;padding-bottom:.35rem}
+  nav{align-items:center}
+  nav a{padding:.55rem 0}
+  nav a.cta,nav a.cta:hover,nav a.cta[aria-current="page"]{padding:.45rem .8rem}
+  .dots button{position:relative}
+  .dots button::after{content:"";position:absolute;inset:-.3rem -.55rem}
+
+  /* workshop: even word spacing, tighter date cards, full-width buttons */
+  .ws-lead{text-align:left;text-wrap:pretty}
+  .ws-ev{align-items:stretch;gap:.9rem;padding:1.1rem 1.15rem}
+  .ws-ev dl{flex-direction:column;gap:.6rem}
+  .ws-ev dl div{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.75rem}
+  .ws-ev dt{padding-top:.2rem}
+  .ws-ev .btn,.ws-ev button.btn{align-self:stretch;text-align:center;padding:.75rem}
+
+  /* pop-up: close button stays in reach while scrolling */
+  .ws-x{position:sticky;top:0;z-index:2;background:var(--paper);width:2.75rem;height:2.75rem}
+}
+@media (max-width:360px){
+  header{padding-inline:1rem}
+  nav{gap:.3rem}
+  nav a{font-size:.78rem}
+  nav a.cta,nav a.cta:hover,nav a.cta[aria-current="page"]{padding:.4rem .55rem}
 }
 </style>
 </head>
@@ -433,41 +474,50 @@ footer{border-top:1px solid var(--line);padding:1.5rem clamp(1.25rem,4vw,3rem);f
       <p class="ws-sub">Be the architect of your life.</p>
       <section class="ws-up" aria-labelledby="ws-up-h">
         <h3 id="ws-up-h">Upcoming workshops</h3>
-        <div class="ws-ev">
+        <div class="ws-ev past">
           <p class="ws-date"><time datetime="2026-12-27T09:30+04:00"><span>Sunday</span>27 Dec 2026</time></p>
           <dl>
             <div><dt>When</dt><dd>9:30am · 90 minutes</dd></div>
             <div><dt>Where</dt><dd>Ca Phin Vietnamese Cafe<br>Cluster F, JLT, Dubai</dd></div>
-            <div><dt>Intro offer</dt><dd>75 AED<br>Limited to 5 spots</dd></div>
+            <div><dt>Price</dt><dd>75 AED (intro offer)<br>Limited to 5 spots</dd></div>
           </dl>
-          <a class="btn" href="workshop-27-dec.html" target="_blank" rel="noopener">View details<span aria-hidden="true"> ↗</span></a>
+          <span class="ws-over">Workshop over</span>
         </div>
         <div class="ws-ev">
           <p class="ws-date"><time datetime="2027-01-03T09:30+04:00"><span>Sunday</span>3 Jan 2027</time></p>
           <dl>
             <div><dt>When</dt><dd>9:30am · 90 minutes</dd></div>
             <div><dt>Where</dt><dd>Ca Phin Vietnamese Cafe<br>Cluster F, JLT, Dubai</dd></div>
-            <div><dt>Intro offer</dt><dd>75 AED<br>Limited to 5 spots</dd></div>
+            <div><dt>Price</dt><dd>75 AED (intro offer)<br>Limited to 5 spots</dd></div>
           </dl>
-          <a class="btn" href="workshop-3-jan.html" target="_blank" rel="noopener">View details<span aria-hidden="true"> ↗</span></a>
+          <button type="button" class="btn" data-date="3-Jan-2027" data-label="Sunday, 3 January 2027" aria-haspopup="dialog">View details</button>
         </div>
         <div class="ws-ev">
           <p class="ws-date"><time datetime="2027-01-10T09:30+04:00"><span>Sunday</span>10 Jan 2027</time></p>
           <dl>
             <div><dt>When</dt><dd>9:30am · 90 minutes</dd></div>
             <div><dt>Where</dt><dd>Ca Phin Vietnamese Cafe<br>Cluster F, JLT, Dubai</dd></div>
-            <div><dt>Intro offer</dt><dd>75 AED<br>Limited to 5 spots</dd></div>
+            <div><dt>Price</dt><dd>75 AED (intro offer)<br>Limited to 5 spots</dd></div>
           </dl>
-          <a class="btn" href="workshop-10-jan.html" target="_blank" rel="noopener">View details<span aria-hidden="true"> ↗</span></a>
+          <button type="button" class="btn" data-date="10-Jan-2027" data-label="Sunday, 10 January 2027" aria-haspopup="dialog">View details</button>
         </div>
         <div class="ws-ev">
           <p class="ws-date"><time datetime="2027-01-17T09:30+04:00"><span>Sunday</span>17 Jan 2027</time></p>
           <dl>
             <div><dt>When</dt><dd>9:30am · 90 minutes</dd></div>
             <div><dt>Where</dt><dd>Ca Phin Vietnamese Cafe<br>Cluster F, JLT, Dubai</dd></div>
-            <div><dt>Intro offer</dt><dd>75 AED<br>Limited to 5 spots</dd></div>
+            <div><dt>Price</dt><dd>150 AED<br>Limited to 5 spots</dd></div>
           </dl>
-          <a class="btn" href="workshop-17-jan.html" target="_blank" rel="noopener">View details<span aria-hidden="true"> ↗</span></a>
+          <button type="button" class="btn" data-date="17-Jan-2027" data-label="Sunday, 17 January 2027" data-price="150 AED" aria-haspopup="dialog">View details</button>
+        </div>
+        <div class="ws-ev">
+          <p class="ws-date"><time datetime="2027-01-24T09:30+04:00"><span>Sunday</span>24 Jan 2027</time></p>
+          <dl>
+            <div><dt>When</dt><dd>9:30am · 90 minutes</dd></div>
+            <div><dt>Where</dt><dd>Ca Phin Vietnamese Cafe<br>Cluster F, JLT, Dubai</dd></div>
+            <div><dt>Price</dt><dd>150 AED<br>Limited to 5 spots</dd></div>
+          </dl>
+          <button type="button" class="btn" data-date="24-Jan-2027" data-label="Sunday, 24 January 2027" data-price="150 AED" aria-haspopup="dialog">View details</button>
         </div>
       </section>
     </article>
@@ -701,6 +751,37 @@ footer{border-top:1px solid var(--line);padding:1.5rem clamp(1.25rem,4vw,3rem);f
   window.addEventListener('hashchange',onhash);render();onhash();
   function sz(){var r=document.documentElement.style,h=document.querySelector('header'),f=document.querySelector('footer');r.setProperty('--hh',h.offsetHeight+'px');r.setProperty('--fh',f.offsetHeight+'px')}
   sz();window.addEventListener('resize',sz);window.addEventListener('load',sz);
+})();
+</script>
+<dialog class="ws-pop" id="ws-pop" aria-labelledby="ws-pop-h">
+  <button type="button" class="ws-x" aria-label="Close">×</button>
+  <h3 id="ws-pop-h"></h3>
+  <dl>
+    <div><dt>Time</dt><dd>9:30am · 90 minutes</dd></div>
+    <div><dt>Where</dt><dd>Ca Phin Vietnamese Cafe, Cluster F, JLT, Dubai</dd></div>
+    <div><dt>Price</dt><dd id="ws-pop-price"></dd></div>
+    <div><dt>Spots</dt><dd>Limited to 5</dd></div>
+  </dl>
+  <div class="ws-form"></div>
+</dialog>
+
+<script>
+(function(){
+  var pop=document.getElementById('ws-pop'),box=pop.querySelector('.ws-form');
+  document.querySelectorAll('[data-date]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.getElementById('ws-pop-h').textContent=b.dataset.label;
+      document.getElementById('ws-pop-price').textContent=b.dataset.price||'75 AED (intro offer + first beverage is covered)';
+      var f=document.createElement('iframe');
+      f.title='Reserve your spot';
+      f.src='https://tally.so/embed/Ge0Eqp?alignLeft=1&hideTitle=1&transparentBackground=1&date='+b.dataset.date;
+      box.replaceChildren(f);
+      pop.showModal();pop.scrollTop=0;
+    });
+  });
+  pop.querySelector('.ws-x').addEventListener('click',function(){pop.close()});
+  pop.addEventListener('click',function(e){if(e.target===pop){var r=pop.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)pop.close()}});
+  window.addEventListener('hashchange',function(){if(pop.open)pop.close()});
 })();
 </script>
 </body>
