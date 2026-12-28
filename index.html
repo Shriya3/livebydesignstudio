@@ -265,11 +265,6 @@ a.btn.fill:hover{background:transparent;color:var(--ink)}
 .ws h2{font-size:clamp(2rem,5.4vw,4.4rem);max-width:none;letter-spacing:-.035em;text-align:center;text-wrap:balance}
 .ws-lead{font-size:clamp(1.05rem,1.45vw,1.25rem);max-width:64rem;margin:0 auto 2.25rem;line-height:1.45;text-align:justify;text-wrap:balance}
 @media (min-width:721px){.ws-lead{text-align-last:justify}}
-.ws-cards{margin-bottom:clamp(2.5rem,6vw,5rem);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.ws-cards div{background:rgba(255,255,255,.55);border:1px solid var(--ink);border-radius:.8rem;padding:1.1rem 1.25rem;font-size:1.1rem;line-height:1.4;font-weight:400}
-.ws-cards span{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.45rem;font-weight:500}
-.ws-cta{margin:1.5rem 0 .75rem}
-.ws-cta .btn{display:inline-block;text-decoration:none;padding:.8rem 1.4rem;margin:0}
 .ws-note{color:var(--muted);margin-bottom:3rem}
 .ws-cols{margin-top:2.5rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,4vw,3rem);margin-bottom:clamp(2.5rem,6vw,5rem)}
 .ws-cols h3{font-size:1.05rem;font-weight:700;margin-bottom:.6rem}
@@ -278,7 +273,17 @@ a.btn.fill:hover{background:transparent;color:var(--ink)}
 .ws-sub{font-size:clamp(1.3rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em;margin-top:.5rem}
 .ws-img{display:block;width:100%;height:auto;border-radius:.8rem;margin:0 0 1.25rem}
 .ws-sig{margin-top:2rem;font-weight:400}
-@media (max-width:720px){.ws-cards,.ws-cols{grid-template-columns:1fr}}
+.ws-up{margin-top:clamp(1rem,4vw,2rem);border-top:1px solid var(--ink);padding-top:1.5rem}
+.ws-up h3{margin-bottom:1rem}
+.ws-ev{border:1px solid var(--ink);border-radius:.8rem;padding:1.25rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2rem}
+.ws-ev+.ws-ev{margin-top:1rem}
+.ws-date{min-width:9.5rem;font-size:1.7rem;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.ws-date span{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.ws-ev dl{display:flex;flex-wrap:wrap;gap:1rem 2rem}
+.ws-ev dt{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;margin-bottom:.25rem}
+.ws-ev dd{margin:0;font-weight:400;line-height:1.4}
+.ws-ev .btn{align-self:center}
+@media (max-width:720px){.ws-cols{grid-template-columns:1fr}.ws-ev{flex-direction:column;align-items:flex-start}.ws-ev .btn{align-self:flex-start}}
 
 footer{border-top:1px solid var(--line);padding:1.5rem clamp(1.25rem,4vw,3rem);font-size:.9rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
 
@@ -423,16 +428,48 @@ footer{border-top:1px solid var(--line);padding:1.5rem clamp(1.25rem,4vw,3rem);f
         <section><h3>You walk away with</h3><p>A tangible blueprint you build in the workshop and take home, with new design and critical thinking tools. Along the way, you’ll hear other perspectives. You’ll leave with a creative process you can apply to this challenge or any other, shaped collectively by the group.</p></section>
       </div>
       <img class="ws-img" src="images/workshop.jpg" alt="Six people around a wooden table sketching and talking, with coffee, candles and sticky notes" loading="lazy">
-      <div class="ws-cards">
-        <div><span>When</span>Sundays<br>9:30am · 90 minutes</div>
-        <div><span>Where</span>Ca Phin Vietnamese Cafe<br>Cluster F, JLT, Dubai</div>
-        <div><span>Intro offer</span>75 AED<br>Limited to 5 spots</div>
-      </div>
 
       <p class="ws-big">Your constraints aren’t in the way. They’re the site.</p>
       <p class="ws-sub">Be the architect of your life.</p>
-      <p class="ws-cta"><a class="btn fill" href="https://tally.so/r/Z9JPj5" target="_blank" rel="noopener">RSVP</a></p>
-      
+      <section class="ws-up" aria-labelledby="ws-up-h">
+        <h3 id="ws-up-h">Upcoming workshops</h3>
+        <div class="ws-ev">
+          <p class="ws-date"><time datetime="2026-12-27T09:30+04:00"><span>Sunday</span>27 Dec 2026</time></p>
+          <dl>
+            <div><dt>When</dt><dd>9:30am · 90 minutes</dd></div>
+            <div><dt>Where</dt><dd>Ca Phin Vietnamese Cafe<br>Cluster F, JLT, Dubai</dd></div>
+            <div><dt>Intro offer</dt><dd>75 AED<br>Limited to 5 spots</dd></div>
+          </dl>
+          <a class="btn" href="workshop-27-dec.html" target="_blank" rel="noopener">View details<span aria-hidden="true"> ↗</span></a>
+        </div>
+        <div class="ws-ev">
+          <p class="ws-date"><time datetime="2027-01-03T09:30+04:00"><span>Sunday</span>3 Jan 2027</time></p>
+          <dl>
+            <div><dt>When</dt><dd>9:30am · 90 minutes</dd></div>
+            <div><dt>Where</dt><dd>Ca Phin Vietnamese Cafe<br>Cluster F, JLT, Dubai</dd></div>
+            <div><dt>Intro offer</dt><dd>75 AED<br>Limited to 5 spots</dd></div>
+          </dl>
+          <a class="btn" href="workshop-3-jan.html" target="_blank" rel="noopener">View details<span aria-hidden="true"> ↗</span></a>
+        </div>
+        <div class="ws-ev">
+          <p class="ws-date"><time datetime="2027-01-10T09:30+04:00"><span>Sunday</span>10 Jan 2027</time></p>
+          <dl>
+            <div><dt>When</dt><dd>9:30am · 90 minutes</dd></div>
+            <div><dt>Where</dt><dd>Ca Phin Vietnamese Cafe<br>Cluster F, JLT, Dubai</dd></div>
+            <div><dt>Intro offer</dt><dd>75 AED<br>Limited to 5 spots</dd></div>
+          </dl>
+          <a class="btn" href="workshop-10-jan.html" target="_blank" rel="noopener">View details<span aria-hidden="true"> ↗</span></a>
+        </div>
+        <div class="ws-ev">
+          <p class="ws-date"><time datetime="2027-01-17T09:30+04:00"><span>Sunday</span>17 Jan 2027</time></p>
+          <dl>
+            <div><dt>When</dt><dd>9:30am · 90 minutes</dd></div>
+            <div><dt>Where</dt><dd>Ca Phin Vietnamese Cafe<br>Cluster F, JLT, Dubai</dd></div>
+            <div><dt>Intro offer</dt><dd>75 AED<br>Limited to 5 spots</dd></div>
+          </dl>
+          <a class="btn" href="workshop-17-jan.html" target="_blank" rel="noopener">View details<span aria-hidden="true"> ↗</span></a>
+        </div>
+      </section>
     </article>
   </section>
 
